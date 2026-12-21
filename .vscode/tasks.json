@@ -1,0 +1,75 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start project",
+			"type": "shell",
+			"command": "npm run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect project files",
+			"type": "shell",
+			"command": "Get-ChildItem -Recurse -File | Select-Object -First 80 FullName",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect app source",
+			"type": "shell",
+			"command": "Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\\(node_modules|\\.next|\\.npm-cache)\\\\' } | Select-Object FullName",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read frontend files",
+			"type": "shell",
+			"command": "Get-Content frontend\\app\\globals.css; Get-Content frontend\\app\\page.js; Get-Content frontend\\components\\Navbar.js",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect scripts",
+			"type": "shell",
+			"command": "Get-Content package.json; Get-Content frontend\\package.json; Get-Content .vscode\\tasks.json",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read layout components",
+			"type": "shell",
+			"command": "Get-Content frontend\\app\\layout.js; Get-Content frontend\\components\\Footer.js",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read layout components 2",
+			"type": "shell",
+			"command": "Get-Content frontend\\app\\layout.js; Get-Content frontend\\components\\Footer.js",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build frontend",
+			"type": "shell",
+			"command": "npm --prefix frontend run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Refresh dev server",
+			"type": "shell",
+			"command": "npm run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Review UI changes",
+			"type": "shell",
+			"command": "git diff -- frontend/app/page.js frontend/app/globals.css",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
