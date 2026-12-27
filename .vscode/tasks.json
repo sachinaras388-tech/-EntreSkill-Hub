@@ -126,6 +126,76 @@
 			"command": "git status --short; Get-Content frontend\\.env.local; Get-Content frontend\\.env.example",
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Run frontend dev server",
+			"type": "shell",
+			"command": "npm --prefix frontend run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Bootstrap requested admin account",
+			"type": "shell",
+			"command": "node backend/create-admin-temp.js",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Bootstrap requested admin account retry",
+			"type": "shell",
+			"command": "node backend/create-admin-temp.js",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Remove temporary admin bootstrap script",
+			"type": "shell",
+			"command": "Remove-Item -LiteralPath backend/create-admin-temp.js -Force",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Clear Next build cache",
+			"type": "shell",
+			"command": "if (Test-Path -LiteralPath frontend/.next) { Remove-Item -LiteralPath frontend/.next -Recurse -Force }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop stale frontend servers",
+			"type": "shell",
+			"command": "$ports = 3000,3001,3002; $connections = Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $ports -contains $_.LocalPort }; $connections | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Find process on backend port",
+			"type": "shell",
+			"command": "Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort,OwningProcess,@{Name='ProcessName';Expression={(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName}}",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop backend process on port 5000",
+			"type": "shell",
+			"command": "$connection = Get-NetTCPConnection -LocalPort 5000 -State Listen -ErrorAction SilentlyContinue; if ($connection) { Stop-Process -Id $connection.OwningProcess -Force; Write-Output \"Stopped PID $($connection.OwningProcess)\" } else { Write-Output \"No process is listening on port 5000\" }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start backend only",
+			"type": "shell",
+			"command": "npm --prefix backend run dev",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stop old project ports",
+			"type": "shell",
+			"command": "$ports = 3000,5000,5001; $connections = Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $ports -contains $_.LocalPort }; $connections | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force; Write-Output \"Stopped port $($_.LocalPort) PID $($_.OwningProcess)\" }",
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

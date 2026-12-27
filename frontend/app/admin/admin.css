@@ -1,0 +1,238 @@
+.admin-shell {
+  position: relative;
+  min-height: calc(100vh - 4rem);
+  overflow: hidden;
+  background: #f8f7fc;
+  color: #161424;
+}
+
+.admin-shell-glow {
+  position: absolute;
+  z-index: 0;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(8px);
+  opacity: .7;
+}
+
+.admin-shell-glow-one {
+  top: -11rem;
+  right: -7rem;
+  background: radial-gradient(circle, rgba(120, 103, 248, .2), rgba(120, 103, 248, 0) 68%);
+}
+
+.admin-shell-glow-two {
+  bottom: -13rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(245, 109, 82, .13), rgba(245, 109, 82, 0) 68%);
+}
+
+.admin-stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 80rem);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(228, 225, 242, .9);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, .78);
+  box-shadow: 0 12px 35px rgba(37, 34, 56, .05);
+  backdrop-filter: blur(18px);
+}
+
+.admin-topbar-kicker {
+  color: #6754e8;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.admin-topbar-title {
+  margin-top: .25rem;
+  color: #252238;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.admin-topbar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .75rem;
+  border: 1px solid #d9f2e8;
+  border-radius: 9999px;
+  background: #f2fcf7;
+  color: #166534;
+  font-size: .75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-status-dot {
+  width: .5rem;
+  height: .5rem;
+  border-radius: 9999px;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, .12);
+}
+
+.admin-shell .max-w-6xl {
+  max-width: none;
+  margin: 0;
+  padding: 1.25rem 0 0;
+}
+
+.admin-shell h1 {
+  margin-bottom: 1.75rem;
+  color: #161424;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+
+.admin-shell .grid.md\\:grid-cols-4 {
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.admin-shell .grid.md\\:grid-cols-4 > .card {
+  position: relative;
+  overflow: hidden;
+  min-height: 8.75rem;
+  padding: 1.25rem;
+  border-color: #e4e1f2;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 10px 28px rgba(37, 34, 56, .06);
+}
+
+.admin-shell .grid.md\\:grid-cols-4 > .card::after {
+  position: absolute;
+  right: -2rem;
+  bottom: -2.25rem;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 9999px;
+  background: rgba(120, 103, 248, .08);
+  content: '';
+}
+
+.admin-shell .grid.md\\:grid-cols-4 > .card > div:first-child {
+  color: #6e6a8a;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.admin-shell .grid.md\\:grid-cols-4 > .card > div:last-child {
+  position: relative;
+  z-index: 1;
+  margin-top: .7rem;
+  color: #252238;
+  font-size: 2.35rem;
+  letter-spacing: -.05em;
+}
+
+.admin-shell section {
+  padding: 1.35rem;
+  border: 1px solid #e4e1f2;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, .78);
+  box-shadow: 0 10px 28px rgba(37, 34, 56, .045);
+}
+
+.admin-shell section + section {
+  margin-top: 1rem;
+}
+
+.admin-shell section h2 {
+  color: #252238;
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+}
+
+.admin-shell section .card {
+  border-color: #ebe8f5;
+  background: #fff;
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .admin-stage {
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .admin-shell section {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .admin-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-topbar-status {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+/* Tailwind's responsive utility uses a colon in the class name; the attribute selector keeps this override readable. */
+.admin-shell .grid[class~="md:grid-cols-4"] {
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.admin-shell .grid[class~="md:grid-cols-4"] > .card {
+  position: relative;
+  overflow: hidden;
+  min-height: 8.75rem;
+  padding: 1.25rem;
+  border-color: #e4e1f2;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 10px 28px rgba(37, 34, 56, .06);
+}
+
+.admin-shell .grid[class~="md:grid-cols-4"] > .card::after {
+  position: absolute;
+  right: -2rem;
+  bottom: -2.25rem;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 9999px;
+  background: rgba(120, 103, 248, .08);
+  content: '';
+}
+
+.admin-shell .grid[class~="md:grid-cols-4"] > .card > div:first-child {
+  color: #6e6a8a;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.admin-shell .grid[class~="md:grid-cols-4"] > .card > div:last-child {
+  position: relative;
+  z-index: 1;
+  margin-top: .7rem;
+  color: #252238;
+  font-size: 2.35rem;
+  letter-spacing: -.05em;
+}
