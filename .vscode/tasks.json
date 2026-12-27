@@ -70,6 +70,62 @@
 			"command": "git diff -- frontend/app/page.js frontend/app/globals.css",
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Inspect API configuration",
+			"type": "shell",
+			"command": "Get-Content backend\\.env; Get-Content frontend\\lib\\api.js; Get-Content frontend\\next.config.js; Get-Content backend\\server.js",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Find environment files",
+			"type": "shell",
+			"command": "Get-ChildItem -Force frontend; Get-ChildItem -Force frontend -Recurse -File -Filter '*.env*' | Select-Object FullName; if (Test-Path frontend\\.env.local) { Get-Content frontend\\.env.local }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read Render debugging guidance",
+			"type": "shell",
+			"command": "Get-Content 'C:\\Users\\ADC\\.codex\\plugins\\cache\\openai-curated-remote\\app-6a624c56bfe081918f7544f7d58f6faf\\1.1.0\\skills\\render-debug\\SKILL.md'",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Read Render environment guidance",
+			"type": "shell",
+			"command": "Get-Content 'C:\\Users\\ADC\\.codex\\plugins\\cache\\openai-curated-remote\\app-6a624c56bfe081918f7544f7d58f6faf\\1.1.0\\skills\\render-debug\\references\\render-access.md'; Get-Content 'C:\\Users\\ADC\\.codex\\plugins\\cache\\openai-curated-remote\\app-6a624c56bfe081918f7544f7d58f6faf\\1.1.0\\skills\\render-debug\\references\\environment-variables.md'",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Audit project deployment files",
+			"type": "shell",
+			"command": "Get-Content backend\\package.json; Get-Content scripts\\dev.js; git status --short; git remote -v; if (Test-Path render.yaml) { Get-Content render.yaml }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check environment ignore rules",
+			"type": "shell",
+			"command": "Get-Content .gitignore; if (Test-Path frontend\\.gitignore) { Get-Content frontend\\.gitignore }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify frontend production build",
+			"type": "shell",
+			"command": "npm --prefix frontend run build",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Confirm configuration changes",
+			"type": "shell",
+			"command": "git status --short; Get-Content frontend\\.env.local; Get-Content frontend\\.env.example",
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
